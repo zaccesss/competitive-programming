@@ -32,6 +32,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Licence, support and security links in the `codeforces/`, `leetcode/` and `neetcode/` folders led nowhere. They now open the shared copies at the root and every sync keeps them that way
 - The README stack icons load from the icon project's own repository at a fixed commit. The old host refuses every request.
 
 ---

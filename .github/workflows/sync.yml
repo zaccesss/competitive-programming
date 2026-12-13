@@ -89,6 +89,11 @@ jobs:
 
             rsync -a --delete "${exclude_args[@]}" "$clone/" "$folder/"
 
+            # the files left out above live once at the root, so a link to one from a
+            # platform README has to go up a level or it leads nowhere.
+            find "$folder" -maxdepth 1 -name '*.md' -exec sed -i -E \
+              's~\]\((LICENSE|SECURITY\.md|SUPPORT\.md|CODE_OF_CONDUCT\.md|CHANGELOG\.md)(#[^)]*)?\)~](../\1\2)~g' {} +
+
             # force-add in case a source repo tracks a file this repo's own
             # .gitignore would otherwise hide.
             git add -Af "$folder"
